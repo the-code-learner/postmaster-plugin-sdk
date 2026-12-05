@@ -15,6 +15,10 @@ A manifest is **never authorization**. Permission grants, file access, network a
 ## Development workflow
 Use the [plugin template](https://github.com/the-code-learner/postmaster-plugin-template). The template provides a sample `plugin.yaml`; validate it locally using this library or its own metadata checks. Package a versioned ZIP with independent provenance. Once v10 is ready, submit to the [marketplace](https://github.com/the-code-learner/postmaster-plugin-marketplace).
 
+## Offline ZIP safety preflight (experimental)
+
+The SDK also provides `inspect_plugin_zip(path)`: a **non-executing, non-extracting** archive validator that rejects ZIP traversal, symlinks, case-colliding paths, oversized members, compression bombs and corrupted entries, while producing a SHA-256 integrity digest. A successful preflight is **not** permission to execute a ZIP or proof of its publisher's identity. See [ZIP package preflight](docs/zip-package-preflight.md).
+
 ## Repository contents
 - `src/postmaster_plugin_sdk/manifest.py`: strict metadata-only schema and permission delta inspection.
 - `tests/`: policy and compatibility tests.
