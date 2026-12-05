@@ -1,0 +1,16 @@
+# Experimental documentation-only example. No v10 runtime loader yet.
+id: com.postmaster.demo
+name: Demo plugin
+version: 0.1.0
+plugin_api: 1
+permissions:
+  - service: knowledge.memories
+    operation: read
+    required: false
+    purpose: Read only explicitly selected memories
+mcp_tools:
+  - name: com_postmaster_demo__preview
+    description: Preview a result without side effects
+webgui:
+  - route: /dashboard/plugins/com.postmaster.demo/home
+    label: Demo
