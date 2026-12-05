@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 import hashlib
-from pathlib import Path, PurePosixPath
+from pathlib import Path
 import re
 import stat
 import zipfile
@@ -80,6 +80,7 @@ def inspect_plugin_zip(path: str | Path) -> ArchiveInspection:
     except OSError as exc:
         raise ArchiveInspectionError("cannot hash plugin ZIP") from exc
     seen: set[str] = set()
+    manifest_file_present = False
     file_count = 0
     uncompressed = 0
     compressed = 0
@@ -107,6 +108,8 @@ def inspect_plugin_zip(path: str | Path) -> ArchiveInspection:
                     continue
                 if kind == stat.S_IFDIR:
                     raise ArchiveInspectionError("file with directory type")
+                if key == "plugin.yaml":
+                    manifest_file_present = True
                 file_count += 1
                 if file_count > MAX_FILES:
                     raise ArchiveInspectionError("too many plugin files")
@@ -129,7 +132,7 @@ def inspect_plugin_zip(path: str | Path) -> ArchiveInspection:
     except (OSError, EOFError, zipfile.BadZipFile, RuntimeError) as exc:
         raise ArchiveInspectionError("invalid or corrupted plugin ZIP") from exc
 
-    if "plugin.yaml" not in seen:
+    if not manifest_file_present:
         raise ArchiveInspectionError("missing root plugin.yaml")
     if file_count == 0:
         raise ArchiveInspectionError("plugin ZIP has no files")
