@@ -40,6 +40,11 @@ class ZipInspectionTests(unittest.TestCase):
         with self.assertRaises(ArchiveInspectionError):
             inspect_plugin_zip(self.archive)
 
+    def test_rejects_manifest_directory_spoofing(self):
+        self.write([("plugin.yaml/", ""), ("src/code.py", "pass")])
+        with self.assertRaises(ArchiveInspectionError):
+            inspect_plugin_zip(self.archive)
+
     def test_rejects_parent_escape(self):
         self.write([("plugin.yaml", "x"), ("../outside.txt", "secret")])
         with self.assertRaises(ArchiveInspectionError):
