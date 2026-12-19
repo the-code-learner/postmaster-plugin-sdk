@@ -4,6 +4,11 @@ Public **development contract and helper library** for extending [Postmaster MCP
 
 **Status: experimental Plugin API v1 draft. Not installable or compatible with production Postmaster v9.** The source-of-truth permission prototype is core [PR #135](https://github.com/the-code-learner/mail-task-mcp-server/pull/135). This repository deliberately supplies **manifest validation, types and request planning**, NOT privileged host access or an executable sandbox.
 
+### Where to start
+
+Read the sample [manifest](https://github.com/the-code-learner/postmaster-plugin-template/blob/main/plugin.yaml) alongside the contract. Compare the ID, tool prefix and sidebar path before introducing permissions.
+[Selected changes](./docs/project-tour/changes.md)
+
 ## What a plugin can declare
 - Stable `id`, name, SemVer package version, Plugin API version.
 - Postmaster internal **requested permissions** (e.g. `knowledge.memories.read`, `files.shared.read`, `mail.identities.aliases`, `structured.tables.read`) and purpose.
